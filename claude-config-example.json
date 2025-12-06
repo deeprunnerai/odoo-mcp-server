@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "odoo": {
+      "command": "node",
+      "args": ["/Users/gauravdr/Projects/odoo-mcp-server/dist/index.js"],
+      "env": {
+        "ODOO_URL": "https://odoo.deeprunner.ai",
+        "ODOO_DB": "deeprunner",
+        "ODOO_USERNAME": "YOUR_EMAIL@deeprunner.ai",
+        "ODOO_PASSWORD": "YOUR_PASSWORD"
+      }
+    }
+  }
+}
