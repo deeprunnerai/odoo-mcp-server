@@ -1,8 +1,9 @@
 {
   "mcpServers": {
     "odoo": {
+      "type": "stdio",
       "command": "node",
-      "args": ["/Users/gauravdr/Projects/odoo-mcp-server/dist/index.js"],
+      "args": ["/Users/YOUR_USERNAME/Projects/odoo-mcp-server/dist/index.js"],
       "env": {
         "ODOO_URL": "https://odoo.deeprunner.ai",
         "ODOO_DB": "deeprunner",

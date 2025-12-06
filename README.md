@@ -2,41 +2,68 @@
 
 MCP (Model Context Protocol) server for interacting with Odoo ERP. Enables AI assistants like Claude to read and write data across Odoo apps including Inventory, CRM, Sales, Manufacturing, and Purchases.
 
-## Setup
+**Repository:** https://github.com/deeprunnerai/odoo-mcp-server
 
-### 1. Install dependencies
+## Quick Start
+
+### 1. Clone and build
 
 ```bash
+git clone https://github.com/deeprunnerai/odoo-mcp-server.git
 cd odoo-mcp-server
 npm install
-```
-
-### 2. Build the server
-
-```bash
 npm run build
 ```
 
-### 3. Configure Claude Code
+### 2. Configure Claude Code
 
-Add to your Claude Code MCP settings (`~/.claude/claude_desktop_config.json` or via Claude Code settings):
+Add to your Claude Code settings (`~/.claude.json`) under the `mcpServers` section.
 
+**Important:** Replace the path with your actual clone location.
+
+**macOS/Linux:**
 ```json
 {
   "mcpServers": {
     "odoo": {
+      "type": "stdio",
       "command": "node",
-      "args": ["/path/to/odoo-mcp-server/dist/index.js"],
+      "args": ["/Users/YOUR_USERNAME/Projects/odoo-mcp-server/dist/index.js"],
       "env": {
         "ODOO_URL": "https://odoo.deeprunner.ai",
         "ODOO_DB": "deeprunner",
-        "ODOO_USERNAME": "your-email@example.com",
+        "ODOO_USERNAME": "your-email@deeprunner.ai",
         "ODOO_PASSWORD": "your-password"
       }
     }
   }
 }
 ```
+
+**Windows:**
+```json
+{
+  "mcpServers": {
+    "odoo": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["C:\\Users\\YOUR_USERNAME\\Projects\\odoo-mcp-server\\dist\\index.js"],
+      "env": {
+        "ODOO_URL": "https://odoo.deeprunner.ai",
+        "ODOO_DB": "deeprunner",
+        "ODOO_USERNAME": "your-email@deeprunner.ai",
+        "ODOO_PASSWORD": "your-password"
+      }
+    }
+  }
+}
+```
+
+**To find your path:** After cloning, run `pwd` (macOS/Linux) or `cd` (Windows) in the odoo-mcp-server directory.
+
+### 3. Restart Claude Code
+
+After adding the config, restart Claude Code to load the MCP server.
 
 ## Available Tools
 
@@ -86,6 +113,7 @@ Once configured, you can ask Claude things like:
 - "Create a sales order for Tesla with 10 units of the outdoor sensor"
 - "Show me all pending manufacturing orders"
 - "Create a new lead for a potential government contract"
+- "How many users are there in Odoo?"
 
 ## Common Odoo Models
 
@@ -97,6 +125,7 @@ Once configured, you can ask Claude things like:
 | `stock.picking` | Inventory transfers |
 | `stock.warehouse` | Warehouses |
 | `res.partner` | Contacts/Partners |
+| `res.users` | Users |
 | `sale.order` | Sales orders |
 | `purchase.order` | Purchase orders |
 | `crm.lead` | CRM leads/opportunities |
@@ -114,3 +143,7 @@ Build for production:
 ```bash
 npm run build
 ```
+
+## License
+
+MIT
